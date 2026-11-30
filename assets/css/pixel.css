@@ -7929,3 +7929,10 @@ body.stay-open .cursor-tag {
     margin-left: 0;
   }
 }
+
+/* Keep the tenth capability full-width on the desktop three-column grid. */
+@media (min-width: 601px) {
+  .cap-list li:last-child {
+    grid-column: 1 / -1;
+  }
+}
