@@ -7936,3 +7936,69 @@ body.stay-open .cursor-tag {
     grid-column: 1 / -1;
   }
 }
+
+/* Mobile folder board: raise contrast so the gray labels stay legible. */
+@media (max-width: 600px) {
+  .hero-entry {
+    border-color: #5e5747;
+    background: #f0e6d0;
+    color: #111111;
+  }
+
+  .hero-entry i {
+    color: var(--px-red);
+  }
+
+  .hero-cell {
+    border-color: #8f2f24;
+  }
+
+  .hero-cell-back {
+    background: #f2e8d3;
+    color: #000000;
+  }
+
+  .hero-cell-name {
+    color: #000000 !important;
+    font-size: 15px;
+    -webkit-text-stroke: .18px #000000;
+  }
+
+  .hero-cell-poke {
+    color: #1b1712 !important;
+    font-size: 9px;
+    font-weight: 400;
+  }
+
+  .hero-cell-poke i {
+    color: var(--px-red);
+  }
+
+  .hero-cell-top {
+    color: #3e3628 !important;
+  }
+
+  .hero-board-head,
+  .hero-board-foot,
+  .hero-board-note,
+  .hero-board-reset {
+    color: #2a251b !important;
+  }
+
+  .hero-board-head {
+    background: #ded2b9;
+  }
+
+  .hero-board-foot {
+    background: #ded2b9;
+  }
+
+  .hero-board-reset {
+    border-color: var(--px-face-lo);
+    background: #f0e6d0;
+  }
+
+  .hero-board-reset:disabled {
+    color: #5a5142 !important;
+  }
+}
