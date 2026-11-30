@@ -169,8 +169,8 @@ window.PORTFOLIO = (() => {
     facts: [
       { label: "EDUCATION", value: "湖北大学", detail: "数字媒体艺术 本科 · 2023.09—2027.06" },
       { label: "EDUCATION", value: "中央美术学院（保研）", detail: "2027.09—" },
-      { label: "EXPERIENCE", value: "网易（杭州）网络有限公司", detail: "平面设计师 · 2026.07—至今" },
-      { label: "EXPERIENCE", value: "深圳冰川网络股份有限公司（武汉）", detail: "AIGC 视频实习生 · 2026.04—2026.06" }
+      { label: "EXPERIENCE", value: "深圳冰川网络股份有限公司（武汉）", detail: "AIGC 视频实习生 · 2026.04—2026.06" },
+      { label: "EXPERIENCE", value: "网易（杭州）网络有限公司", detail: "平面设计师 · 2026.07—至今" }
     ],
     capabilities: [
       "游戏视觉与宣发", "角色 / 场景设定", "UI · UX 设计",
