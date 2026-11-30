@@ -8002,3 +8002,14 @@ body.stay-open .cursor-tag {
     color: #5a5142 !important;
   }
 }
+
+/* Mobile portrait: wide head-and-shoulders crop instead of a huge square. */
+@media (max-width: 600px) {
+  .about-flip {
+    aspect-ratio: 1 / .68;
+  }
+
+  .about-face--front .about-photo {
+    object-position: 64% 28%;
+  }
+}
