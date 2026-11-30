@@ -7963,3 +7963,35 @@ body.stay-open .cursor-tag {
     color: #221e16 !important;
   }
 }
+
+/* Contact on phones: move the arrow beside the copy and trim vertical gaps. */
+@media (max-width: 600px) {
+  .contact-section {
+    padding-top: 28px;
+    padding-bottom: 18px;
+  }
+
+  .contact-grid {
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .contact-copy {
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .contact-lead {
+    padding-right: 68px;
+  }
+
+  .contact-arrow {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 54px;
+    height: 54px;
+    margin-top: 0;
+    font-size: 20px;
+  }
+}
