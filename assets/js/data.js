@@ -1,4 +1,4 @@
-/* Portfolio content — edit titles, roles and copy here. */
+﻿/* Portfolio content — edit titles, roles and copy here. */
 window.PORTFOLIO = (() => {
   const categories = [
     {
@@ -15,7 +15,7 @@ window.PORTFOLIO = (() => {
       note: "从 0 到 1 做一套游戏视觉：世界观、角色、规则、界面、道具、宣发和 Demo，最后长成同一套语言。不是几张设定图，是一个真的可以走进去的世界。",
       plates: [
         { id: "1-1", title: "深渊恶魔：狱界破笼", role: "主视觉 / KEY ART · 2026", videos: [
-          { label: "游戏 Demo", src: "assets/video/unity-demo.mp4", poster: "assets/img/video/unity-demo.webp", duration: "3:08" }
+          { label: "游戏 Demo", src: "assets/video/unity-demo.mp4?v=2", poster: "assets/img/video/unity-demo.webp", duration: "3:08" }
         ] },
         { id: "1-2", title: "深渊恶魔：狱界破笼", role: "世界观与游戏系统 / SYSTEM" },
         { id: "1-3", title: "深渊恶魔：狱界破笼", role: "角色图鉴与界面 / CODEX & UI" },
@@ -43,11 +43,11 @@ window.PORTFOLIO = (() => {
       note: "AI 工具让表达变轻，但真正让画面有重量的，是我想说的东西。它替我动手，不替我思考。",
       plates: [
         { id: "2-1", title: "山海 · 一念", role: "AI 水墨短片 / 3′20″ · 2026", videos: [
-          { label: "正片", src: "assets/video/shanhai.mp4", poster: "assets/img/video/shanhai.webp", duration: "3:19" }
+          { label: "正片", src: "assets/video/shanhai.mp4?v=2", poster: "assets/img/video/shanhai.webp", duration: "3:19" }
         ] },
         { id: "2-2", title: "山海 · 一念", role: "角色设定与制作流程 / CHARACTER & PROCESS" },
         { id: "2-3", title: "未发送", role: "A-01 记忆工程 / SCI-FI SHORT FILM", videos: [
-          { label: "正片", src: "assets/video/weifasong.mp4", poster: "assets/img/video/weifasong.webp", duration: "3:17" }
+          { label: "正片", src: "assets/video/weifasong.mp4?v=2", poster: "assets/img/video/weifasong.webp", duration: "3:17" }
         ] },
         { id: "2-4", title: "非遗系列短片", role: "剪纸 · 打铁花 · 苏绣 / DOCUMENTARY", videos: [
           { label: "剪纸", src: "assets/video/jianzhi.mp4", poster: "assets/img/video/jianzhi.webp", duration: "2:13" },
@@ -179,3 +179,4 @@ window.PORTFOLIO = (() => {
     ]
   };
 })();
+
