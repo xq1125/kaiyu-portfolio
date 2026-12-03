@@ -8002,3 +8002,10 @@ body.stay-open .cursor-tag {
     aspect-ratio: 1 / .68;
   }
 }
+
+/* Hero actions: portfolio and about shortcuts sit side by side. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
