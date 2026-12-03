@@ -7995,3 +7995,10 @@ body.stay-open .cursor-tag {
     font-size: 20px;
   }
 }
+
+/* Portrait card: keep a wide head-and-shoulders crop on tablets too, never 1:1. */
+@media (max-width: 1199px) {
+  .about-flip {
+    aspect-ratio: 1 / .68;
+  }
+}
