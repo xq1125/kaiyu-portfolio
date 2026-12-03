@@ -8009,3 +8009,29 @@ body.stay-open .cursor-tag {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* Tablet portrait and CV stack instead of sitting at mismatched heights. */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .about-left > .about-card,
+  .about-left > .resume-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-left > .resume-card {
+    margin: 0;
+  }
+}
