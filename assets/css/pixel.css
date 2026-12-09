@@ -8035,3 +8035,60 @@ body.stay-open .cursor-tag {
     margin: 0;
   }
 }
+
+/* Lightbox paging: keep the whole chapter browsable without closing. */
+.chapter-lightbox-nav {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid;
+  border-color: var(--px-face-hi) var(--px-face-lo) var(--px-face-lo) var(--px-face-hi);
+  background: var(--px-face);
+  color: var(--px-ink);
+  font-family: var(--px-en);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 3px 3px 0 var(--px-shadow);
+}
+
+.chapter-lightbox-prev {
+  left: 18px;
+}
+
+.chapter-lightbox-next {
+  right: 18px;
+}
+
+.chapter-lightbox-nav:hover,
+.chapter-lightbox-nav:focus-visible {
+  background: var(--px-ink);
+  color: var(--px-face-hi);
+}
+
+.chapter-lightbox-nav:active {
+  transform: translateY(-50%) translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--px-shadow);
+}
+
+@media (max-width: 720px) {
+  .chapter-lightbox-nav {
+    width: 36px;
+    height: 44px;
+    left: 8px;
+    right: auto;
+    font-size: 15px;
+  }
+
+  .chapter-lightbox-next {
+    left: auto;
+    right: 8px;
+  }
+}

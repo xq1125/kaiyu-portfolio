@@ -166,6 +166,8 @@
   const lightboxClose = $("#chapterLightboxClose");
   const lightboxIndex = $("#chapterLightboxIndex");
   const lightboxTitle = $("#chapterLightboxTitle");
+  const lightboxPrev = $("#chapterLightboxPrev");
+  const lightboxNext = $("#chapterLightboxNext");
   let lastTrigger = null;
   let lightboxZoom = 1;
 
@@ -221,6 +223,26 @@
     });
   }
 
+  const stepLightbox = (direction) => {
+    if (!lightbox || lightbox.hidden || !workGrid) return;
+    const links = [...workGrid.querySelectorAll("[data-lightbox]")];
+    if (!links.length) return;
+    const current = lastTrigger ? links.indexOf(lastTrigger) : -1;
+    const index = current >= 0 ? current : direction > 0 ? -1 : 0;
+    const target = links[(index + direction + links.length) % links.length];
+    if (!target) return;
+    openLightbox(target);
+    if (lightboxImage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      lightboxImage.animate(
+        [{ opacity: 0.25 }, { opacity: 1 }],
+        { duration: 180, easing: "ease-out" }
+      );
+    }
+  };
+
+  lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+  lightboxNext?.addEventListener("click", () => stepLightbox(1));
+
   lightboxClose?.addEventListener("click", closeLightbox);
   lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox) closeLightbox();
@@ -244,8 +266,30 @@
     setLightboxZoom(lightboxZoom > 1.01 ? 1 : 2);
   });
 
+  let swipeStartX = null;
+  lightbox?.addEventListener("touchstart", (event) => {
+    if (!lightbox || lightbox.hidden || lightboxZoom > 1.01) return;
+    if (event.touches.length !== 1 || event.target.closest("button, a, video")) return;
+    swipeStartX = event.touches[0].clientX;
+  }, { passive: true });
+
+  lightbox?.addEventListener("touchend", (event) => {
+    if (swipeStartX === null) return;
+    const delta = event.changedTouches[0].clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(delta) > 55) stepLightbox(delta < 0 ? 1 : -1);
+  }, { passive: true });
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeLightbox();
+    if (!lightbox || lightbox.hidden) return;
+    if (event.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      stepLightbox(event.key === "ArrowRight" ? 1 : -1);
+    }
   });
 
   const coarsePointer = window.matchMedia("(hover: none), (pointer: coarse)").matches;
