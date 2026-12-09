@@ -78,8 +78,8 @@ window.PORTFOLIO = (() => {
         { id: "3-5", title: "记账本 · 家庭账本", role: "APP 体验设计 / VIBE CODING · 2026", site: "https://jizhang-xq.pages.dev", videos: [
           { label: "真实体验", src: "https://jizhang-xq.pages.dev/video/jizhang-demo.mp4", poster: "assets/img/video/jizhang-real.webp", duration: "1:26" }
         ] },
-        { id: "3-6", title: "记账本 · 家庭账本", role: "产品体验生态与架构 / APP ARCHITECTURE", site: "https://jizhang-xq.pages.dev" },
-        { id: "3-7", title: "记账本 · 家庭账本", role: "视觉与设计规范 / DESIGN SYSTEM", site: "https://jizhang-xq.pages.dev" }
+        { id: "3-6", title: "记账本 · 家庭账本", role: "产品体验生态与架构 / APP ARCHITECTURE", site: "https://jizhang-xq.pages.dev", imageFirst: true },
+        { id: "3-7", title: "记账本 · 家庭账本", role: "视觉与设计规范 / DESIGN SYSTEM", site: "https://jizhang-xq.pages.dev", imageFirst: true }
       ]
     },
     {

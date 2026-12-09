@@ -8142,3 +8142,13 @@ body.stay-open .cursor-tag {
 .chapter-work figcaption {
   grid-template-columns: 44px minmax(0, 1fr);
 }
+
+.chapter-work--badge .chapter-work-photo {
+  position: relative;
+  aspect-ratio: 1800 / 636;
+}
+
+.chapter-work--badge .chapter-work-photo img {
+  height: 100%;
+  object-fit: cover;
+}

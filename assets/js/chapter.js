@@ -116,21 +116,22 @@
       .map((plate, index) => {
         const isSite = Boolean(plate.site);
         const hasVideos = Array.isArray(plate.videos) && plate.videos.length > 0;
-        const isMixed = isSite && hasVideos;
-        const cardHref = isSite && !isMixed ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
-        const cardTarget = isSite && !isMixed ? ' target="_blank" rel="noopener"' : "";
-        const siteBadge = isMixed
-          ? `<span class="site-badge site-badge--link" role="link" tabindex="0" data-site-url="${esc(plate.site)}">访问网站 ↗</span>`
-          : isSite
-            ? '<span class="site-badge">访问网站 ↗</span>'
-            : "";
+        const isImageFirst = hasVideos || Boolean(plate.imageFirst);
+        const isSiteOnly = isSite && !isImageFirst;
+        const cardHref = isSiteOnly ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
+        const cardTarget = isSiteOnly ? ' target="_blank" rel="noopener"' : "";
+        const siteBadge = isSite
+          ? isImageFirst
+            ? `<span class="site-badge site-badge--link" role="link" tabindex="0" data-site-url="${esc(plate.site)}">访问网站 ↗</span>`
+            : '<span class="site-badge">访问网站 ↗</span>'
+          : "";
         return `
-          <a class="chapter-work${isSite && !isMixed ? " chapter-work--site" : ""}${isMixed ? " chapter-work--mixed" : ""}" href="${cardHref}"${cardTarget}
-             ${isSite && !isMixed ? "" : "data-lightbox"}
+          <a class="chapter-work${isSiteOnly ? " chapter-work--site" : ""}${isSite && isImageFirst ? " chapter-work--badge" : ""}" href="${cardHref}"${cardTarget}
+             ${isSiteOnly ? "" : "data-lightbox"}
              data-title="${esc(plate.title)}"
              data-role="${esc(plate.role)}"
              data-index="${pad(index + 1)} / ${pad(category.plates.length)}"
-             aria-label="${isSite && !isMixed ? "访问网站" : "查看大图"}：${esc(plate.title)}，${esc(plate.role)}">
+             aria-label="${isSiteOnly ? "访问网站" : "查看大图"}：${esc(plate.title)}，${esc(plate.role)}">>
             <figure>
               <span class="chapter-work-photo">
                 <img src="assets/img/wide/${esc(plate.id)}.webp?v=2"
