@@ -103,7 +103,7 @@
         const mobileCover = category.cover.replace("/covers/", "/covers/mobile/");
         return `
           <div class="catalogue-item" data-reveal>
-            <a class="catalogue-card" href="chapter.html?c=${category.id}"
+            <a class="catalogue-card" href="chapter.html?c=${category.id}&v=14"
                aria-label="打开章节：${category.title}${filmCount ? `，含 ${filmCount} 部影像` : ""}">
               <span class="catalogue-inner">
                 <span class="catalogue-face catalogue-face--back" aria-hidden="true">
@@ -291,7 +291,7 @@
         const count = `${pad(category.plates.length)} P${filmCount ? ` · ${filmCount} F` : ""}`;
         const mobileCover = category.cover.replace("/covers/", "/covers/mobile/");
         return `
-          <a class="hero-cell" href="chapter.html?c=${category.id}"
+          <a class="hero-cell" href="chapter.html?c=${category.id}&v=14"
              data-hero-cell data-chapter="${category.id}" data-title="${category.title}"
              aria-label="揭开章节预览：${category.title}">
             <span class="hero-cell-back" aria-hidden="true">

@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Fusion Pixel";
-  src: url("../fonts/fusion-pixel-zh.woff2") format("woff2");
+  src: url("../fonts/fusion-pixel-zh-full.woff2?v=2") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
@@ -8265,3 +8265,4 @@ body.stay-open .cursor-tag {
     font-size: 16px;
   }
 }
+

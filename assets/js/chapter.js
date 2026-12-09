@@ -185,12 +185,12 @@
   const prevLink = $("#prevChapter");
   const nextLink = $("#nextChapter");
   if (prevLink) {
-    prevLink.href = `chapter.html?c=${prev.id}`;
+    prevLink.href = `chapter.html?c=${prev.id}&v=14`;
     const label = prevLink.querySelector("strong");
     if (label) label.textContent = prev.title;
   }
   if (nextLink) {
-    nextLink.href = `chapter.html?c=${next.id}`;
+    nextLink.href = `chapter.html?c=${next.id}&v=14`;
     const label = nextLink.querySelector("strong");
     if (label) label.textContent = next.title;
   }
