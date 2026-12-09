@@ -75,7 +75,9 @@ window.PORTFOLIO = (() => {
         { id: "3-2", title: "星承 HRM SaaS", role: "用户画像与产品结构 / PERSONA & IA" },
         { id: "3-3", title: "星承 HRM SaaS", role: "设计规范与核心功能 / DESIGN SYSTEM" },
         { id: "3-4", title: "星承 HRM SaaS", role: "全链路与页面展示 / INTERFACE" },
-        { id: "3-5", title: "记账本 · 家庭账本", role: "APP 体验设计 / VIBE CODING · 2026", site: "https://jizhang-xq.pages.dev" },
+        { id: "3-5", title: "记账本 · 家庭账本", role: "APP 体验设计 / VIBE CODING · 2026", videos: [
+          { label: "真实体验", src: "assets/video/jizhang-real.mp4?v=2", poster: "assets/img/video/jizhang-real.webp", duration: "1:26" }
+        ] },
         { id: "3-6", title: "记账本 · 家庭账本", role: "产品体验生态与架构 / APP ARCHITECTURE" },
         { id: "3-7", title: "记账本 · 家庭账本", role: "视觉与设计规范 / DESIGN SYSTEM" }
       ]
