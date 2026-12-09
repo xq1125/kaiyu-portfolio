@@ -71,7 +71,7 @@ window.PORTFOLIO = (() => {
       noteTitle: "界面是顺序，不是装饰",
       note: "UI 设计不是把功能铺满屏幕，而是决定用户先看到什么、下一步点哪里。我把复杂的 HR 招聘流程和家庭记账流程，都拆成一条不用解释的路径。",
       plates: [
-        { id: "3-1", title: "星承 HRM SaaS", role: "项目概览与设计目标 / UX·UI · 2026", site: "https://xq1125.github.io/chengxing-hrm/", imageFirst: true },
+        { id: "3-1", title: "星承 HRM SaaS", role: "项目概览与设计目标 / UX·UI · 2026", site: "https://xq1125.github.io/chengxing-hrm/", imageFirst: true, hideSiteBadge: true },
         { id: "3-2", title: "星承 HRM SaaS", role: "用户画像与产品结构 / PERSONA & IA", site: "https://xq1125.github.io/chengxing-hrm/", imageFirst: true },
         { id: "3-3", title: "星承 HRM SaaS", role: "设计规范与核心功能 / DESIGN SYSTEM", site: "https://xq1125.github.io/chengxing-hrm/", imageFirst: true },
         { id: "3-4", title: "星承 HRM SaaS", role: "全链路与页面展示 / INTERFACE", site: "https://xq1125.github.io/chengxing-hrm/", imageFirst: true },
