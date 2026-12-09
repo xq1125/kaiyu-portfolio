@@ -115,7 +115,7 @@
     workGrid.innerHTML = category.plates
       .map((plate, index) => {
         const isSite = Boolean(plate.site);
-        const cardHref = isSite ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp`;
+        const cardHref = isSite ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
         return `
           <a class="chapter-work${isSite ? " chapter-work--site" : ""}" href="${cardHref}"
              target="_blank" rel="noopener"
@@ -126,8 +126,8 @@
              aria-label="${isSite ? "访问网站" : "查看大图"}：${esc(plate.title)}，${esc(plate.role)}">
             <figure>
               <span class="chapter-work-photo">
-                <img src="assets/img/wide/${esc(plate.id)}.webp"
-                     srcset="assets/img/thumb/${esc(plate.id)}.webp 900w, assets/img/wide/${esc(plate.id)}.webp 1800w"
+                <img src="assets/img/wide/${esc(plate.id)}.webp?v=2"
+                     srcset="assets/img/thumb/${esc(plate.id)}.webp?v=2 900w, assets/img/wide/${esc(plate.id)}.webp?v=2 1800w"
                      sizes="(max-width: 720px) 94vw, 1180px"
                      width="1800" height="636"
                      alt="${esc(plate.title)} — ${esc(plate.role)}"
