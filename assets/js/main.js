@@ -21,7 +21,7 @@
   const pad = (number) => String(number).padStart(2, "0");
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const isNarrowViewport = () => window.matchMedia("(max-width: 720px)").matches;
-  const fullImagePath = (id) => `assets/img/${isNarrowViewport() ? "wide" : "full"}/${id}.webp`;
+  const fullImagePath = (id) => `assets/img/${isNarrowViewport() ? "wide" : "full"}/${id}.webp?v=2`;
   const isFinePointer = window.matchMedia("(pointer: fine)").matches;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -233,8 +233,8 @@
 
       <figure class="peek-home">
         <picture>
-          <source media="(max-width: 600px)" srcset="assets/img/thumb/${home.id}.webp">
-          <img src="assets/img/full/${home.id}.webp" alt="${category.title}首页：${home.title}" width="2800" height="991"
+          <source media="(max-width: 600px)" srcset="assets/img/thumb/${home.id}.webp?v=2">
+          <img src="assets/img/full/${home.id}.webp?v=2" alt="${category.title}首页：${home.title}" width="2800" height="991"
                loading="lazy" decoding="async" fetchpriority="low">
         </picture>
         <figcaption>
@@ -410,8 +410,8 @@
               data-cat="${category.id}" data-index="${index}" data-cursor="翻开"
               aria-label="翻开作品：${plate.title}，${plate.role}">
         <span class="work-photo">
-          <img src="assets/img/thumb/${plate.id}.webp"
-               srcset="assets/img/thumb/${plate.id}.webp 900w, assets/img/wide/${plate.id}.webp 1800w"
+          <img src="assets/img/thumb/${plate.id}.webp?v=2"
+               srcset="assets/img/thumb/${plate.id}.webp?v=2 900w, assets/img/wide/${plate.id}.webp?v=2 1800w"
                sizes="${sizes}" width="1800" height="636"
                alt="${plate.title} — ${plate.role}" loading="lazy" decoding="async">
           ${videoCount ? `<span class="work-film-badge" aria-hidden="true"><i>▶</i> FILM${videoCount > 1 ? ` × ${videoCount}` : ""}</span>` : ""}
@@ -576,8 +576,8 @@
                       data-cat="${category.id}" data-index="${index}" data-cursor="翻开"
                       aria-label="翻开作品：${plate.title}，${plate.role}" data-reveal>
                 <span class="work-photo">
-                  <img src="assets/img/thumb/${plate.id}.webp"
-                       srcset="assets/img/thumb/${plate.id}.webp 900w, assets/img/wide/${plate.id}.webp 1800w"
+                  <img src="assets/img/thumb/${plate.id}.webp?v=2"
+                       srcset="assets/img/thumb/${plate.id}.webp?v=2 900w, assets/img/wide/${plate.id}.webp?v=2 1800w"
                        sizes="${sizes}" width="1800" height="636"
                        alt="${plate.title} — ${plate.role}" loading="lazy" decoding="async">
                   ${videoCount ? `<span class="work-film-badge" aria-hidden="true"><i>▶</i> FILM${videoCount > 1 ? ` × ${videoCount}` : ""}</span>` : ""}
@@ -1469,7 +1469,7 @@
         .join("");
 
       crop.classList.remove("is-revealed");
-      crop.style.backgroundImage = `url("assets/img/thumb/${plate.id}.webp")`;
+      crop.style.backgroundImage = `url("assets/img/thumb/${plate.id}.webp?v=2")`;
       crop.style.backgroundSize = `auto ${135 + Math.round(Math.random() * 55)}%`;
       crop.style.backgroundPosition = `${14 + Math.round(Math.random() * 72)}% ${14 + Math.round(Math.random() * 72)}%`;
       crop.setAttribute("aria-label", `作品局部，第 ${state.round} 题，请猜所属章节`);

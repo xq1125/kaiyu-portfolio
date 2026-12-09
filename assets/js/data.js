@@ -1,4 +1,4 @@
-﻿/* Portfolio content — edit titles, roles and copy here. */
+/* Portfolio content — edit titles, roles and copy here. */
 window.PORTFOLIO = (() => {
   const categories = [
     {
@@ -65,20 +65,19 @@ window.PORTFOLIO = (() => {
       en: "INTERFACE",
       accent: "#3f6b52",
       soft: "#e4ede2",
-      cover: "assets/img/covers/card-uiux.webp",
-      desc: "让复杂系统变得清晰，让一次点击也有呼吸感。在信息密度与视觉秩序之间，寻找恰到好处的那个点。",
-      tags: ["Product Design", "Design System", "Prototype", "B2B SaaS"],
+      cover: "assets/img/covers/card-uiux.webp?v=2",
+      desc: "把复杂的业务系统拆成清晰的路径：从 HRM 招聘管理，到一家人的记账本。让信息密度、操作顺序和视觉秩序同时成立。",
+      tags: ["Product Design", "Design System", "Prototype", "B2B SaaS", "Mobile App"],
       noteTitle: "界面是顺序，不是装饰",
-      note: "UI 设计不是把功能铺满屏幕，而是决定用户先看到什么、下一步点哪里。我把复杂的 HR 流程，拆成一条不用解释的路径。",
+      note: "UI 设计不是把功能铺满屏幕，而是决定用户先看到什么、下一步点哪里。我把复杂的 HR 招聘流程和家庭记账流程，都拆成一条不用解释的路径。",
       plates: [
-        { id: "3-1", title: "星承 HRM SaaS", role: "产品主视觉 / UX·UI · 2026" },
+        { id: "3-1", title: "星承 HRM SaaS", role: "项目概览与设计目标 / UX·UI · 2026" },
         { id: "3-2", title: "星承 HRM SaaS", role: "用户画像与产品结构 / PERSONA & IA" },
-        { id: "3-3", title: "星承 HRM SaaS", role: "设计规范与情绪色彩 / DESIGN SYSTEM" },
-        { id: "3-4", title: "星承 HRM SaaS", role: "核心内页解析 / INTERFACE" },
-        { id: "3-5", title: "星承 HRM SaaS", role: "交互演示与智能分析 / AI INTERACTION", videos: [
-          { label: "交互演示", src: "assets/video/uiux-demo.mp4", poster: "assets/img/video/uiux-demo.webp", duration: "0:40" }
-        ] },
-        { id: "3-6", title: "星承 HRM SaaS", role: "原型推演与页面总览 / PROTOTYPE" }
+        { id: "3-3", title: "星承 HRM SaaS", role: "设计规范与核心功能 / DESIGN SYSTEM" },
+        { id: "3-4", title: "星承 HRM SaaS", role: "全链路与页面展示 / INTERFACE" },
+        { id: "3-5", title: "记账本 · 家庭账本", role: "APP 体验设计 / VIBE CODING · 2026", site: "https://jizhang-xq.pages.dev" },
+        { id: "3-6", title: "记账本 · 家庭账本", role: "产品体验生态与架构 / APP ARCHITECTURE" },
+        { id: "3-7", title: "记账本 · 家庭账本", role: "视觉与设计规范 / DESIGN SYSTEM" }
       ]
     },
     {
