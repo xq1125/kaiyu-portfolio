@@ -8092,3 +8092,24 @@ body.stay-open .cursor-tag {
     right: 8px;
   }
 }
+
+/* Cards that contain both a live site and a film keep both actions clickable. */
+.chapter-work-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.chapter-work-wrap > .chapter-work {
+  width: 100%;
+}
+
+.site-badge--link {
+  text-decoration: none;
+}
+
+.chapter-work-wrap--site:hover .site-badge,
+.site-badge--link:focus-visible {
+  border-color: var(--red);
+  background: var(--red-deep);
+  transform: translateY(-2px);
+}

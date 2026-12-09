@@ -115,15 +115,17 @@
     workGrid.innerHTML = category.plates
       .map((plate, index) => {
         const isSite = Boolean(plate.site);
-        const cardHref = isSite ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
-        return `
-          <a class="chapter-work${isSite ? " chapter-work--site" : ""}" href="${cardHref}"
-             target="_blank" rel="noopener"
-             ${isSite ? "" : "data-lightbox"}
+        const hasVideos = Array.isArray(plate.videos) && plate.videos.length > 0;
+        const isMixed = isSite && hasVideos;
+        const cardHref = isSite && !isMixed ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
+        const cardTarget = isSite && !isMixed ? ' target="_blank" rel="noopener"' : "";
+        const card = `
+          <a class="chapter-work${isSite && !isMixed ? " chapter-work--site" : ""}" href="${cardHref}"${cardTarget}
+             ${isSite && !isMixed ? "" : "data-lightbox"}
              data-title="${esc(plate.title)}"
              data-role="${esc(plate.role)}"
              data-index="${pad(index + 1)} / ${pad(category.plates.length)}"
-             aria-label="${isSite ? "访问网站" : "查看大图"}：${esc(plate.title)}，${esc(plate.role)}">
+             aria-label="${isSite && !isMixed ? "访问网站" : "查看大图"}：${esc(plate.title)}，${esc(plate.role)}">
             <figure>
               <span class="chapter-work-photo">
                 <img src="assets/img/wide/${esc(plate.id)}.webp?v=2"
@@ -132,7 +134,7 @@
                      width="1800" height="636"
                      alt="${esc(plate.title)} — ${esc(plate.role)}"
                      loading="lazy" decoding="async">
-                ${isSite ? '<span class="site-badge">访问网站 ↗</span>' : ""}
+                ${isSite && !isMixed ? '<span class="site-badge">访问网站 ↗</span>' : ""}
               </span>
               <figcaption>
                 <span class="work-index">${pad(index + 1)} / ${pad(category.plates.length)}</span>
@@ -141,6 +143,13 @@
               </figcaption>
             </figure>
           </a>
+        `;
+        if (!isMixed) return card;
+        return `
+          <div class="chapter-work-wrap chapter-work-wrap--site">
+            ${card}
+            <a class="site-badge site-badge--link" href="${esc(plate.site)}" target="_blank" rel="noopener">访问网站 ↗</a>
+          </div>
         `;
       })
       .join("");
