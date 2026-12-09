@@ -8133,3 +8133,12 @@ body.stay-open .cursor-tag {
   height: 100%;
   object-fit: cover;
 }
+
+/* The card itself opens the high-resolution view; no extra corner arrow. */
+.chapter-work .work-open {
+  display: none;
+}
+
+.chapter-work figcaption {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
