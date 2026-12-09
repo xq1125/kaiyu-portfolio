@@ -8232,3 +8232,36 @@ body.stay-open .cursor-tag {
     padding: 15px;
   }
 }
+
+/* Compact live-site rows: one name and one action. */
+.chapter-site-link {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 14px 18px;
+  gap: 16px;
+}
+
+.chapter-site-link strong {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.chapter-site-link b {
+  align-self: center;
+  margin-top: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .chapter-site-link {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+
+  .chapter-site-link strong {
+    font-size: 16px;
+  }
+}

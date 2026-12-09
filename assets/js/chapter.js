@@ -171,10 +171,7 @@
         .map(
           (plate, index) => `
             <a class="chapter-site-link" href="${esc(plate.site)}" target="_blank" rel="noopener">
-              <span class="chapter-site-kicker">LIVE SITE ${pad(index + 1)} / ${esc(category.en)}</span>
               <strong>${esc(plate.title)}</strong>
-              <span class="chapter-site-role">${esc(plate.role)}</span>
-              <span class="chapter-site-url">${esc(plate.site.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>
               <b>访问网站 ↗</b>
             </a>
           `
