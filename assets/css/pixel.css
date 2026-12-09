@@ -8152,3 +8152,83 @@ body.stay-open .cursor-tag {
   height: 100%;
   object-fit: cover;
 }
+
+/* Live-site links get their own section below the image boards. */
+.chapter-site-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chapter-site-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 190px;
+  padding: 18px;
+  border: 2px solid;
+  border-color: var(--px-face-hi) var(--px-face-lo) var(--px-face-lo) var(--px-face-hi);
+  background: var(--px-face);
+  color: var(--px-ink);
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--px-shadow);
+}
+
+.chapter-site-link:hover,
+.chapter-site-link:focus-visible {
+  background: var(--px-ink);
+  color: var(--px-face-hi);
+}
+
+.chapter-site-kicker {
+  color: var(--red);
+  font-family: var(--px-en);
+  font-size: 6px;
+  letter-spacing: .04em;
+}
+
+.chapter-site-link strong {
+  font-family: var(--px-cn);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.chapter-site-role {
+  font-family: var(--px-cn);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.chapter-site-url {
+  color: var(--muted);
+  font-family: var(--px-en);
+  font-size: 6px;
+  word-break: break-all;
+}
+
+.chapter-site-link b {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 9px;
+  border: 1px solid currentColor;
+  font-family: var(--px-cn);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.chapter-site-link:hover .chapter-site-url {
+  color: var(--px-face-lo);
+}
+
+@media (max-width: 720px) {
+  .chapter-site-links {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .chapter-site-link {
+    min-height: 160px;
+    padding: 15px;
+  }
+}

@@ -118,15 +118,16 @@
         const hasVideos = Array.isArray(plate.videos) && plate.videos.length > 0;
         const isImageFirst = hasVideos || Boolean(plate.imageFirst);
         const isSiteOnly = isSite && !isImageFirst;
+        const showSiteBadge = isSite && !plate.hideSiteBadge;
         const cardHref = isSiteOnly ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
         const cardTarget = isSiteOnly ? ' target="_blank" rel="noopener"' : "";
-        const siteBadge = isSite
+        const siteBadge = showSiteBadge
           ? isImageFirst
             ? `<span class="site-badge site-badge--link" role="link" tabindex="0" data-site-url="${esc(plate.site)}">访问网站 ↗</span>`
             : '<span class="site-badge">访问网站 ↗</span>'
           : "";
         return `
-          <a class="chapter-work${isSiteOnly ? " chapter-work--site" : ""}${isSite && isImageFirst ? " chapter-work--badge" : ""}" href="${cardHref}"${cardTarget}
+          <a class="chapter-work${isSiteOnly ? " chapter-work--site" : ""}${showSiteBadge && isImageFirst ? " chapter-work--badge" : ""}" href="${cardHref}"${cardTarget}
              ${isSiteOnly ? "" : "data-lightbox"}
              data-title="${esc(plate.title)}"
              data-role="${esc(plate.role)}"
@@ -152,6 +153,34 @@
         `;
       })
       .join("");
+  }
+
+  const siteSection = $("#siteSection");
+  const siteGrid = $("#siteGrid");
+  if (siteSection && siteGrid) {
+    const seenSites = new Set();
+    const sitePlates = category.plates.filter((plate) => {
+      if (!plate.site || seenSites.has(plate.site)) return false;
+      seenSites.add(plate.site);
+      return true;
+    });
+    if (sitePlates.length) {
+      siteSection.hidden = false;
+      set("#siteCount", `${pad(sitePlates.length)} ${sitePlates.length === 1 ? "LINK" : "LINKS"}`);
+      siteGrid.innerHTML = sitePlates
+        .map(
+          (plate, index) => `
+            <a class="chapter-site-link" href="${esc(plate.site)}" target="_blank" rel="noopener">
+              <span class="chapter-site-kicker">LIVE SITE ${pad(index + 1)} / ${esc(category.en)}</span>
+              <strong>${esc(plate.title)}</strong>
+              <span class="chapter-site-role">${esc(plate.role)}</span>
+              <span class="chapter-site-url">${esc(plate.site.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>
+              <b>访问网站 ↗</b>
+            </a>
+          `
+        )
+        .join("");
+    }
   }
 
   const prev = categories[(categoryIndex - 1 + categories.length) % categories.length];
