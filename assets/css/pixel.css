@@ -8113,3 +8113,23 @@ body.stay-open .cursor-tag {
   background: var(--red-deep);
   transform: translateY(-2px);
 }
+
+.site-badge--link {
+  cursor: pointer;
+}
+
+.chapter-work:hover .site-badge--link {
+  border-color: var(--red);
+  background: var(--red-deep);
+  transform: translateY(-2px);
+}
+
+.chapter-work--mixed .chapter-work-photo {
+  position: relative;
+  aspect-ratio: 1800 / 636;
+}
+
+.chapter-work--mixed .chapter-work-photo img {
+  height: 100%;
+  object-fit: cover;
+}

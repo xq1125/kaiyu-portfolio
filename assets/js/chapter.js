@@ -119,8 +119,13 @@
         const isMixed = isSite && hasVideos;
         const cardHref = isSite && !isMixed ? esc(plate.site) : `assets/img/full/${esc(plate.id)}.webp?v=2`;
         const cardTarget = isSite && !isMixed ? ' target="_blank" rel="noopener"' : "";
-        const card = `
-          <a class="chapter-work${isSite && !isMixed ? " chapter-work--site" : ""}" href="${cardHref}"${cardTarget}
+        const siteBadge = isMixed
+          ? `<span class="site-badge site-badge--link" role="link" tabindex="0" data-site-url="${esc(plate.site)}">访问网站 ↗</span>`
+          : isSite
+            ? '<span class="site-badge">访问网站 ↗</span>'
+            : "";
+        return `
+          <a class="chapter-work${isSite && !isMixed ? " chapter-work--site" : ""}${isMixed ? " chapter-work--mixed" : ""}" href="${cardHref}"${cardTarget}
              ${isSite && !isMixed ? "" : "data-lightbox"}
              data-title="${esc(plate.title)}"
              data-role="${esc(plate.role)}"
@@ -134,7 +139,7 @@
                      width="1800" height="636"
                      alt="${esc(plate.title)} — ${esc(plate.role)}"
                      loading="lazy" decoding="async">
-                ${isSite && !isMixed ? '<span class="site-badge">访问网站 ↗</span>' : ""}
+                ${siteBadge}
               </span>
               <figcaption>
                 <span class="work-index">${pad(index + 1)} / ${pad(category.plates.length)}</span>
@@ -143,13 +148,6 @@
               </figcaption>
             </figure>
           </a>
-        `;
-        if (!isMixed) return card;
-        return `
-          <div class="chapter-work-wrap chapter-work-wrap--site">
-            ${card}
-            <a class="site-badge site-badge--link" href="${esc(plate.site)}" target="_blank" rel="noopener">访问网站 ↗</a>
-          </div>
         `;
       })
       .join("");
@@ -225,10 +223,25 @@
 
   if (workGrid && lightbox) {
     workGrid.addEventListener("click", (event) => {
+      const badge = event.target.closest(".site-badge--link");
+      if (badge) {
+        event.preventDefault();
+        event.stopPropagation();
+        window.open(badge.dataset.siteUrl, "_blank", "noopener");
+        return;
+      }
       const link = event.target.closest("[data-lightbox]");
       if (!link) return;
       event.preventDefault();
       openLightbox(link);
+    });
+
+    workGrid.addEventListener("keydown", (event) => {
+      const badge = event.target.closest(".site-badge--link");
+      if (!badge || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.open(badge.dataset.siteUrl, "_blank", "noopener");
     });
   }
 
